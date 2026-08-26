@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+    restart: always
+
+  php:
+    image: php:fpm-alpine
+    volumes:
+      - ./web:/usr/share/nginx/html
+    restart: always
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: Ops@123456
+      MYSQL_DATABASE: test
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    restart: always
